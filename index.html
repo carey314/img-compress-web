@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片压缩 - 免费在线图片压缩工具 | 闪工具</title>
+  <meta name="description" content="免费在线图片压缩工具。支持JPG、PNG、WebP批量压缩，自定义质量，本地处理不上传服务器。一键压缩，保持画质，减小文件体积80%+。">
+  <meta name="keywords" content="图片压缩,在线压缩,免费压缩,JPG压缩,PNG压缩,图片瘦身,批量压缩,照片压缩,减小图片大小">
+  <link rel="canonical" href="https://carey314.github.io/img-compress-web/">
+  <meta property="og:title" content="图片压缩 - 免费在线批量压缩">
+  <meta property="og:description" content="本地处理不上传，一键压缩减小80%+">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "闪工具·图片压缩",
+    "url": "https://carey314.github.io/img-compress-web/",
+    "description": "免费在线图片压缩，浏览器本地处理，隐私安全",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
+  <style>
+    :root { --primary: #10B981; --primary-dark: #059669; --bg: #F0FDF4; --card: #fff; --text: #1F2937; --text-sec: #6B7280; --border: #E5E7EB; --r: 12px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; background: var(--bg); color: var(--text); max-width: 720px; margin: 0 auto; padding: 0 16px 40px; }
+    header { text-align: center; padding: 28px 0 12px; }
+    h1 { font-size: 26px; color: var(--primary); }
+    h1 span { font-weight: 400; font-size: 16px; color: var(--text-sec); }
+    .tagline { font-size: 14px; color: var(--text-sec); }
+    .card { background: var(--card); border-radius: var(--r); padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+    /* Upload */
+    .upload { border: 2px dashed var(--border); border-radius: var(--r); padding: 36px 16px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .upload:hover, .upload.drag { border-color: var(--primary); background: #ECFDF5; }
+    .upload-icon { font-size: 48px; }
+    .upload-title { font-size: 16px; font-weight: 600; margin-top: 8px; }
+    .upload-hint { font-size: 13px; color: var(--text-sec); margin-top: 4px; }
+    /* Controls */
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .controls label { font-size: 14px; font-weight: 600; }
+    .quality-slider { flex: 1; min-width: 120px; accent-color: var(--primary); }
+    .quality-val { font-size: 14px; font-weight: 700; color: var(--primary); min-width: 36px; }
+    select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; }
+    /* File list */
+    .file-list { max-height: 400px; overflow-y: auto; }
+    .file-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .file-item:last-child { border-bottom: none; }
+    .file-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: #f3f4f6; }
+    .file-info { flex: 1; min-width: 0; }
+    .file-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .file-meta { font-size: 12px; color: var(--text-sec); display: flex; gap: 8px; margin-top: 2px; }
+    .file-saved { font-size: 12px; font-weight: 700; }
+    .file-saved.good { color: var(--primary); }
+    .file-saved.great { color: #059669; }
+    .file-status { font-size: 12px; padding: 2px 8px; border-radius: 10px; }
+    .file-status.done { background: #ECFDF5; color: var(--primary); }
+    .file-status.pending { background: #FEF3C7; color: #D97706; }
+    /* Actions */
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    .btn { flex: 1; padding: 12px; border: none; border-radius: 50px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+    .btn-secondary { background: #fff; color: var(--primary); border: 2px solid var(--primary); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    /* Stats */
+    .stats { display: flex; justify-content: space-around; text-align: center; padding: 16px 0; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--primary); display: block; }
+    .stat-label { font-size: 12px; color: var(--text-sec); }
+    /* Footer */
+    .footer { text-align: center; padding: 24px 0; font-size: 13px; color: var(--text-sec); }
+    .footer a { color: var(--primary); text-decoration: none; }
+    .empty { text-align: center; padding: 20px; color: var(--text-sec); font-size: 14px; }
+    @media(max-width:480px) { .controls { flex-direction: column; align-items: stretch; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>闪工具 <span>· 图片压缩</span></h1>
+    <p class="tagline">免费 · 批量 · 本地处理不上传</p>
+  </header>
+
+  <!-- Upload -->
+  <div class="upload card" id="dropZone">
+    <div class="upload-icon">🖼️</div>
+    <div class="upload-title">点击或拖拽图片到这里</div>
+    <div class="upload-hint">支持 JPG / PNG / WebP，可多选批量处理</div>
+    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  </div>
+
+  <!-- Controls -->
+  <div class="card" id="controlPanel" style="display:none">
+    <div class="controls">
+      <label>质量</label>
+      <input type="range" class="quality-slider" id="quality" min="10" max="100" value="75">
+      <span class="quality-val" id="qualityVal">75%</span>
+      <label>格式</label>
+      <select id="format">
+        <option value="auto">保持原格式</option>
+        <option value="image/jpeg">JPG</option>
+        <option value="image/webp">WebP</option>
+        <option value="image/png">PNG</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- File list -->
+  <div class="card" id="listPanel" style="display:none">
+    <div class="stats" id="stats"></div>
+    <div class="file-list" id="fileList"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="compressBtn">压缩全部</button>
+      <button class="btn btn-secondary" id="downloadAllBtn" disabled>打包下载</button>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div style="margin-top:24px;text-align:center">
+    <p style="font-size:13px;color:var(--text-sec)">🔒 照片不上传服务器 · ⚡ 浏览器本地极速处理 · 🆓 完全免费无限次</p>
+    <p style="font-size:13px;color:var(--text-sec);margin-top:8px">📸 需要证件照？试试 <a href="https://carey314.github.io/flash-photo-web/" style="color:var(--primary)">AI证件照工具</a></p>
+  </div>
+
+  <footer class="footer">
+    <p>闪工具 — 免费在线工具集</p>
+    <p><a href="https://github.com/carey314/img-compress-web">GitHub</a> · <a href="https://carey314.github.io/flash-photo-web/">AI证件照</a></p>
+  </footer>
+
+  <script>
+    // === State ===
+    const files = [] // {id, file, name, origSize, thumb, compressed, compSize, blob, status}
+    let nextId = 0
+
+    // === DOM ===
+    const dropZone = document.getElementById('dropZone')
+    const fileInput = document.getElementById('fileInput')
+    const controlPanel = document.getElementById('controlPanel')
+    const listPanel = document.getElementById('listPanel')
+    const fileList = document.getElementById('fileList')
+    const qualitySlider = document.getElementById('quality')
+    const qualityVal = document.getElementById('qualityVal')
+    const formatSelect = document.getElementById('format')
+    const compressBtn = document.getElementById('compressBtn')
+    const downloadAllBtn = document.getElementById('downloadAllBtn')
+    const statsEl = document.getElementById('stats')
+
+    // === Upload ===
+    dropZone.addEventListener('click', () => fileInput.click())
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag') })
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'))
+    dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag'); addFiles(e.dataTransfer.files) })
+    fileInput.addEventListener('change', e => addFiles(e.target.files))
+
+    function addFiles(filesList) {
+      for (const f of filesList) {
+        if (!f.type.startsWith('image/')) continue
+        const entry = { id: nextId++, file: f, name: f.name, origSize: f.size, thumb: '', compressed: false, compSize: 0, blob: null, status: 'pending' }
+        files.push(entry)
+        // Generate thumb
+        const reader = new FileReader()
+        reader.onload = e => { entry.thumb = e.target.result; render() }
+        reader.readAsDataURL(f)
+      }
+      controlPanel.style.display = 'block'
+      listPanel.style.display = 'block'
+      render()
+    }
+
+    // === Quality slider ===
+    qualitySlider.addEventListener('input', () => { qualityVal.textContent = qualitySlider.value + '%' })
+
+    // === Compress ===
+    compressBtn.addEventListener('click', async () => {
+      compressBtn.disabled = true
+      compressBtn.textContent = '压缩中...'
+      const quality = parseInt(qualitySlider.value) / 100
+      const fmt = formatSelect.value
+
+      for (const entry of files) {
+        if (entry.compressed) continue
+        try {
+          const result = await compressImage(entry.file, quality, fmt)
+          entry.blob = result.blob
+          entry.compSize = result.blob.size
+          entry.compressed = true
+          entry.status = 'done'
+        } catch (e) {
+          entry.status = 'error'
+        }
+        render()
+      }
+
+      compressBtn.disabled = false
+      compressBtn.textContent = '重新压缩'
+      downloadAllBtn.disabled = false
+    })
+
+    // === Core: compress via Canvas ===
+    function compressImage(file, quality, outputFormat) {
+      return new Promise((resolve, reject) => {
+        const img = new Image()
+        img.onload = () => {
+          const canvas = document.createElement('canvas')
+          canvas.width = img.naturalWidth
+          canvas.height = img.naturalHeight
+          const ctx = canvas.getContext('2d')
+          ctx.drawImage(img, 0, 0)
+
+          const mime = outputFormat === 'auto' ? file.type : outputFormat
+          canvas.toBlob(blob => {
+            if (blob) resolve({ blob })
+            else reject(new Error('compress failed'))
+          }, mime, quality)
+        }
+        img.onerror = reject
+        img.src = URL.createObjectURL(file)
+      })
+    }
+
+    // === Download ===
+    downloadAllBtn.addEventListener('click', () => {
+      const compressed = files.filter(f => f.compressed && f.blob)
+      if (compressed.length === 1) {
+        downloadBlob(compressed[0].blob, 'compressed_' + compressed[0].name)
+        return
+      }
+      // Multiple: download one by one (no zip library needed)
+      compressed.forEach((f, i) => {
+        setTimeout(() => downloadBlob(f.blob, 'compressed_' + f.name), i * 300)
+      })
+    })
+
+    function downloadBlob(blob, name) {
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url; a.download = name; a.click()
+      URL.revokeObjectURL(url)
+    }
+
+    // === Render ===
+    function render() {
+      // Stats
+      const total = files.length
+      const done = files.filter(f => f.compressed).length
+      const origTotal = files.reduce((s, f) => s + f.origSize, 0)
+      const compTotal = files.filter(f => f.compressed).reduce((s, f) => s + f.compSize, 0)
+      const savedPct = origTotal > 0 && compTotal > 0 ? Math.round((1 - compTotal / origTotal) * 100) : 0
+
+      statsEl.innerHTML = `
+        <div><span class="stat-val">${total}</span><span class="stat-label">张图片</span></div>
+        <div><span class="stat-val">${done}/${total}</span><span class="stat-label">已压缩</span></div>
+        <div><span class="stat-val">${savedPct > 0 ? '-' + savedPct + '%' : '--'}</span><span class="stat-label">体积减少</span></div>
+      `
+
+      // File list
+      fileList.innerHTML = files.map(f => {
+        const origKB = (f.origSize / 1024).toFixed(0) + 'KB'
+        const compKB = f.compressed ? (f.compSize / 1024).toFixed(0) + 'KB' : '--'
+        const saved = f.compressed ? Math.round((1 - f.compSize / f.origSize) * 100) : 0
+        const savedClass = saved > 50 ? 'great' : saved > 0 ? 'good' : ''
+        return `
+          <div class="file-item">
+            <img class="file-thumb" src="${f.thumb || ''}" alt="">
+            <div class="file-info">
+              <div class="file-name">${f.name}</div>
+              <div class="file-meta">
+                <span>${origKB}</span>
+                ${f.compressed ? `<span>→ ${compKB}</span><span class="file-saved ${savedClass}">-${saved}%</span>` : ''}
+              </div>
+            </div>
+            <span class="file-status ${f.status === 'done' ? 'done' : 'pending'}">${f.status === 'done' ? '已压缩' : '待压缩'}</span>
+          </div>
+        `
+      }).join('')
+    }
+  </script>
+</body>
+</html>

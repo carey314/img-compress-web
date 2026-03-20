@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://carey314.github.io/img-compress-web/sitemap.xml
